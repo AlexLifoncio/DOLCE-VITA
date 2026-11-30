@@ -1,0 +1,227 @@
+:root {
+  --color-fondo: #FFF8F3;
+  --color-rosa-claro: #FFE3E0;
+  --color-lavanda: #FFF0F5;
+  --color-acento: #FFB6B9;
+  --color-texto: #5E5E5E;
+  --color-hover: #C15790;
+  --color-botón: #FFD6E0;
+  --color-botón-texto: #6E4E8E;
+}
+
+/* GENERAL */
+body {
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* HEADER */
+header {
+  background-color: var(--color-lavanda);
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+  color: var(--color-hover);
+  font-size: 2.5rem;
+  margin: 0;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: var(--color-texto);
+  margin: 0 1rem;
+  transition: color 0.3s ease;
+}
+
+.navbar a:hover {
+  color: var(--color-hover);
+}
+
+.logo-image {
+  width: 60px;
+  border-radius: 50%;
+}
+
+/* NAV MENU */
+.nav-menu-productos {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.menu-vertical {
+  display: none;
+  position: absolute;
+  background-color: var(--color-lavanda);
+  padding: 0.5rem;
+  list-style: none;
+  border-radius: 8px;
+}
+
+.nav-item-productos:hover .menu-vertical,
+.nav-item-pedidos:hover .menu-vertical {
+  display: block;
+}
+
+/* BOTONES DEL MENU */
+#menu-open-button,
+#menu-close-button1,
+#menu-close-button2 {
+  background-color: transparent;
+  border: none;
+  font-size: 1.2rem;
+  color: var(--color-hover);
+  cursor: pointer;
+}
+
+/* BOTÓN CALCULAR TOTAL Y OTROS */
+button {
+  background-color: var(--color-botón);
+  color: var(--color-botón-texto);
+  padding: 0.6rem 1.2rem;
+  margin: 1rem 2rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: var(--color-hover);
+  color: white;
+}
+
+/* CARRITO DE COMPRAS */
+#carrito-compras {
+  background-color: var(--color-rosa-claro);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin: 2rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  font-size: 1rem;
+}
+
+#carrito-compras ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+#carrito-compras li {
+  padding: 0.5rem 0.8rem;
+  margin-bottom: 0.5rem;
+  background-color: #fff;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid var(--color-botón-texto);
+}
+
+#carrito-compras button {
+  background-color: transparent;
+  border: none;
+  color: var(--color-hover);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+#carrito-compras button:hover {
+  color: red;
+}
+
+/* TOTAL COMPRA */
+#total-compra {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin: 1rem 2rem;
+  color: var(--color-hover);
+}
+
+/* FOOTER */
+footer.información {
+  background-color: var(--color-lavanda);
+  padding: 2rem 1rem;
+  text-align: center;
+  margin-top: 4rem;
+}
+
+footer .estilo {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+footer .box h2 {
+  margin-bottom: 0.5rem;
+  color: var(--color-hover);
+}
+
+.red-social a {
+  color: var(--color-texto);
+  font-size: 1.5rem;
+  margin: 0 0.6rem;
+  transition: color 0.3s;
+  text-decoration: none;
+}
+
+.red-social a:hover {
+  color: var(--color-hover);
+}
+
+/* ENLACE AL LIBRO DE RECLAMACIONES */
+.reclamaciones-link {
+  color: var(--color-botón-texto);
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+
+.reclamaciones-link:hover {
+  color: var(--color-hover);
+}
+
+footer small {
+  font-size: 0.9rem;
+  color: var(--color-texto);
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 2rem;
+  }
+
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  #carrito-compras {
+    margin: 1rem;
+    font-size: 0.95rem;
+  }
+
+  button {
+    width: 100%;
+    margin: 1rem auto;
+    display: block;
+  }
+}

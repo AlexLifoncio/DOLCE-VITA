@@ -1,0 +1,107 @@
+:root {
+  --color-fondo: #FFF8F3;
+  --color-rosa-claro: #FFE3E0;
+  --color-lavanda: #FFF0F5;
+  --color-acento: #FFB6B9;
+  --color-texto: #5E5E5E;
+  --color-hover: #C15790;
+  --color-botón: #FFD6E0;
+  --color-botón-texto: #6E4E8E;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  margin: 0;
+  padding: 2rem;
+}
+
+#contenedor-principal {
+  background-color: var(--color-lavanda);
+  padding: 2rem;
+  border-radius: 15px;
+  max-width: 800px;
+  margin: auto;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+h1 {
+  text-align: center;
+  color: var(--color-acento);
+}
+
+p, li {
+  line-height: 1.6;
+}
+
+ul {
+  background-color: var(--color-rosa-claro);
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+}
+
+strong {
+  color: var(--color-hover);
+}
+
+.volver-inicio a {
+  display: inline-block;
+  margin-top: 2rem;
+  background-color: var(--color-botón);
+  color: var(--color-botón-texto);
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.volver-inicio a:hover {
+  background-color: var(--color-hover);
+  color: white;
+}
+
+.comentario-usuario {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  background-color: var(--color-rosa-claro);
+  padding: 1.0rem;
+  border-radius: 12px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.05);
+}
+
+.comentario-usuario p {
+  margin-bottom: .8rem;
+  font-weight: bold;
+  color: var(--color-hover);
+}
+
+.comentario-usuario textarea {
+  width: 80%;
+  padding: 1rem;
+  border: 1px solid var(--color-acento);
+  border-radius: 8px;
+  font-family: Arial, sans-serif;
+  font-size: 1rem;
+  resize: vertical;
+  background-color: #fff;
+  color: var(--color-texto);
+}
+
+.boton-enviar {
+  margin-top: 1rem;
+  background-color: var(--color-botón);
+  color: var(--color-botón-texto);
+  padding: 0.6rem 1.4rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.boton-enviar:hover {
+  background-color: var(--color-hover);
+  color: white;
+}
+
