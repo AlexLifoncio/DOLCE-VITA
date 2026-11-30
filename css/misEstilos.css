@@ -1,0 +1,235 @@
+/* === RESET GLOBAL === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* === ESTILOS GENERALES === */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  color: #333;
+  background-color: #fff;
+  line-height: 1.6;
+}
+
+h1 {
+  font-size: 3rem;
+  color: #b33a3a;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+/* === HEADER / NAVBAR === */
+header {
+  background-color: #f8caca;
+  padding: 1rem 0;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 0 1rem;
+}
+
+.logo-image {
+  height: 140px;
+  width: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Botones del menú hamburguesa */
+#menu-open-button,
+#menu-close-button {
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  color: #b33a3a;
+  cursor: pointer;
+  display: none; 
+}
+
+/* === MENÚ PRINCIPAL === */
+.nav-menu-productos {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #333;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+}
+
+.nav-link:hover {
+  background-color: #ffd6d6;
+  border-radius: 5px;
+}
+
+/* === MENÚ VERTICAL (SUBMENÚS) === */
+.menu-vertical {
+  display: none;
+  position: absolute;
+  background-color: #fff4f4;
+  list-style: none;
+  padding: 0.5rem;
+  border: 1px solid #f1b1b1;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  z-index: 999;
+}
+
+.nav-item-productos:hover .menu-vertical,
+.nav-item-pedidos:hover .menu-vertical {
+  display: block; /* solo en escritorio */
+}
+
+.menu-vertical li a {
+  display: block;
+  padding: 0.5rem;
+  text-decoration: none;
+  color: #b33a3a;
+  font-size: 0.95rem;
+}
+
+.menu-vertical li a:hover {
+  background-color: #ffdede;
+  border-radius: 5px;
+}
+
+/* === CARRITO === */
+.cart-button {
+  font-size: 1.5rem;
+  color: #b33a3a;
+  text-decoration: none;
+  margin-left: auto;
+}
+
+/* === HERO SECTION === */
+.hero-section {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 2rem;
+  background-color: #fff0f0;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-details {
+  flex: 1 1 300px;
+  padding: 1rem;
+}
+
+.hero-details .title {
+  font-size: 2rem;
+  color: #b33a3a;
+}
+
+.hero-details .subtitle {
+  font-size: 1.3rem;
+  margin-top: 0.5rem;
+  color: #555;
+}
+
+.hero-details .description {
+  margin-top: 1rem;
+  font-size: 1rem;
+}
+
+.hero-image-wrapper {
+  flex: 1 1 300px;
+  text-align: center;
+}
+
+.hero-image {
+  max-width: 100%;
+  height: auto;
+}
+
+/* === FOOTER === */
+footer {
+  background-color: #f5bebe;
+  color: #333;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+footer .box {
+  margin-bottom: 1rem;
+}
+
+.red-social a {
+  margin: 0 0.5rem;
+  font-size: 1.5rem;
+  color: #333;
+}
+
+.reclamaciones-link {
+  display: inline-block;
+  margin-top: 1rem;
+  text-decoration: none;
+  color: #b33a3a;
+}
+
+footer small {
+  display: block;
+  margin-top: 1rem;
+}
+
+/* === RESPONSIVIDAD === */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-menu-productos {
+    flex-direction: column;
+    display: none;
+  }
+
+  #menu-open-button {
+    display: block;
+  }
+
+  #menu-close-button {
+    display: none; /* Se activa por JavaScript */
+  }
+
+  .nav-menu-productos.show {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Ajustes para submenús en móviles */
+  .menu-vertical {
+    position: static;
+    box-shadow: none;
+    border: none;
+    padding: 0;
+  }
+
+  .menu-vertical li a {
+    padding: 0.5rem 1rem;
+  }
+
+  /* Desactivamos hover en móviles */
+  .nav-item-productos:hover .menu-vertical,
+  .nav-item-pedidos:hover .menu-vertical {
+    display: none;
+  }
+
+  /* Activación por JavaScript */
+  .menu-vertical.show {
+    display: block;
+  }
+}

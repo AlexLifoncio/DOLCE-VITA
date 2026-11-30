@@ -1,0 +1,298 @@
+/* === RESET GLOBAL === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* === ESTRUCTURA PARA FOOTER FIJO ABAJO === */
+html, body {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* === ESTILO GENERAL === */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  color: #333;
+  background-color: #fffafc;
+  line-height: 1.6;
+}
+
+/* === ENCABEZADO PRINCIPAL === */
+h1 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin: 1.5rem 0;
+  color: #b33a3a;
+}
+
+/* === HEADER / NAVBAR === */
+header {
+  background-color: #f8caca;
+  padding: 1rem 0;
+  text-align: center;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 0 1rem;
+}
+
+.logo-image {
+  height: 170px;
+  width: 170px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* === BOTONES HAMBURGUESA === */
+#menu-open-button,
+#menu-close-button {
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  color: #b33a3a;
+  cursor: pointer;
+  display: none;
+}
+
+/* === MENÚ PRINCIPAL === */
+.nav-menu-productos {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #333;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+}
+
+.nav-link:hover {
+  background-color: #ffd6d6;
+  border-radius: 5px;
+}
+
+/* === MENÚ VERTICAL === */
+.menu-vertical {
+  display: none;
+  position: absolute;
+  background-color: #fff4f4;
+  list-style: none;
+  padding: 0.5rem;
+  border: 1px solid #f1b1b1;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  z-index: 999;
+}
+
+.nav-item-productos:hover .menu-vertical,
+.nav-item-pedidos:hover .menu-vertical {
+  display: block;
+}
+
+.menu-vertical li a {
+  display: block;
+  padding: 0.5rem;
+  text-decoration: none;
+  color: #b33a3a;
+  font-size: 0.95rem;
+}
+
+.menu-vertical li a:hover {
+  background-color: #ffdede;
+  border-radius: 5px;
+}
+
+/* === CARRITO === */
+.cart-button {
+  font-size: 1.5rem;
+  color: #b33a3a;
+  text-decoration: none;
+  margin-left: auto;
+}
+
+/* === MAIN PARA EMPUJAR FOOTER ABAJO === */
+main {
+  flex: 1;
+}
+
+/* === CATÁLOGO DE PRODUCTOS === */
+#catalogo {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); /* 6 columnas fijas */
+  gap: 1.5rem;
+  padding: 2rem;
+  max-width: 1900px;
+  margin: 0 auto;
+}
+
+#catalogo div {
+  background-color: #fff;
+  border: 1px solid #ffdede;
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease;
+}
+
+#catalogo div:hover {
+  transform: scale(1.03);
+}
+
+#catalogo figure {
+  margin-bottom: 0.5rem;
+}
+
+#catalogo img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+#catalogo figcaption {
+  font-weight: bold;
+  margin-top: 0.5rem;
+  font-size: 1.1rem;
+  color: #b33a3a;
+}
+
+#catalogo p {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+}
+
+#catalogo button {
+  padding: 0.4rem 1.2rem;
+  background-color: #b33a3a;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#catalogo button:hover {
+  background-color: #d44e4e;
+}
+
+/* === FOOTER FIJO ABAJO === */
+
+footer .estilo {
+  display: flex;
+  flex-direction: column; /* Coloca las cajas una debajo de otra */
+  align-items: flex-start; /* Alinea todo a la izquierda */
+  gap: 1rem;
+}
+
+footer .box {
+  margin-bottom: 0.5rem;
+}
+
+footer h2 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+  color: #b33a3a;
+}
+
+.red-social {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.red-social a {
+  font-size: 1.4rem;
+  color: #333;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.red-social a:hover {
+  color: #b33a3a;
+}
+
+.reclamaciones-link {
+  font-size: 1rem;
+  color: #b33a3a;
+  text-decoration: none;
+  margin-top: 0.5rem;
+}
+
+.reclamaciones-link:hover {
+  text-decoration: underline;
+}
+
+footer small {
+  font-size: 0.8rem;
+  margin-top: 0.5rem;
+  display: block;
+}
+
+/* === RESPONSIVO === */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-menu-productos {
+    flex-direction: column;
+    display: none;
+  }
+
+  #menu-open-button {
+    display: block;
+  }
+
+  #menu-close-button {
+    display: none;
+  }
+
+  .nav-menu-productos.show {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .menu-vertical {
+    position: static;
+    box-shadow: none;
+    border: none;
+    padding: 0;
+  }
+
+  .menu-vertical li a {
+    padding: 0.5rem 1rem;
+  }
+
+  .nav-item-productos:hover .menu-vertical,
+  .nav-item-pedidos:hover .menu-vertical {
+    display: none;
+  }
+
+  .menu-vertical.show {
+    display: block;
+  }
+   #catalogo {
+    grid-template-columns: repeat(2, 1fr); /* 2 columnas en móviles */
+    max-width: 100%;
+    padding: 1rem;
+  }
+  footer .estilo {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 0;
+  }
+}

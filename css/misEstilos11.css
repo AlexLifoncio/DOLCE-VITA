@@ -1,0 +1,283 @@
+/* === RESET GLOBAL === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* === ESTRUCTURA PRINCIPAL === */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #fff;
+  color: #333;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* === ENCABEZADO PRINCIPAL === */
+h1 {
+  font-size: 2.5rem;
+  text-align: center;
+  color: #b33a3a;
+  margin: 2rem 0 1rem;
+}
+
+/* === HEADER / NAVBAR === */
+header {
+  background-color: #f8caca;
+  padding: 1rem 0;
+  text-align: center;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 0 1rem;
+}
+
+.logo-image {
+  height: 100px;
+  width: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Botones de hamburguesa ocultos por defecto */
+#menu-open-button,
+#menu-close-button {
+  display: none;
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  color: #b33a3a;
+  cursor: pointer;
+  margin-top: 1rem;
+}
+
+/* === MENÚ PRINCIPAL === */
+.nav-menu-productos {
+  display: flex;
+  list-style: none;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #333;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+}
+
+.nav-link:hover {
+  background-color: #ffd6d6;
+  border-radius: 5px;
+}
+
+/* === SUBMENÚS === */
+.menu-vertical {
+  display: none;
+  position: absolute;
+  background-color: #fff4f4;
+  list-style: none;
+  padding: 0.5rem;
+  border: 1px solid #f1b1b1;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  z-index: 999;
+}
+
+.nav-item-productos:hover .menu-vertical,
+.nav-item-pedidos:hover .menu-vertical {
+  display: block;
+}
+
+.menu-vertical li a {
+  display: block;
+  padding: 0.5rem;
+  text-decoration: none;
+  color: #b33a3a;
+  font-size: 0.95rem;
+}
+
+.menu-vertical li a:hover {
+  background-color: #ffdede;
+  border-radius: 5px;
+}
+
+/* === CARRITO === */
+.cart-button {
+  font-size: 1.5rem;
+  color: #b33a3a;
+  text-decoration: none;
+  margin-left: auto;
+}
+
+/* === CATÁLOGO DE PROMOCIONES === */
+#catalogo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  padding: 2rem;
+}
+
+#catalogo div {
+  background-color: #fff7f7;
+  border: 1px solid #f2c1c1;
+  border-radius: 10px;
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease;
+}
+
+#catalogo div:hover {
+  transform: scale(1.02);
+}
+
+#catalogo figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#catalogo img {
+  width: 80%;
+  max-width: 250px;
+  height: auto;
+  border-radius: 8px;
+  margin: 0 auto;
+}
+
+figcaption {
+  margin-top: 0.5rem;
+  font-weight: bold;
+  color: #b33a3a;
+}
+
+button {
+  margin-top: 1rem;
+  background-color: #b33a3a;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #922e2e;
+}
+
+/* === FOOTER === */
+footer {
+  background-color: #f5bebe;
+  color: #333;
+  padding: 2rem 1rem;
+  text-align: center;
+  margin-top: auto;
+}
+
+footer .estilo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+footer .box {
+  flex: 1;
+  min-width: 200px;
+}
+
+footer h2 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.red-social {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.red-social a {
+  font-size: 1.5rem;
+  color: #333;
+  text-decoration: none;
+  background-color: #ffd6d6;
+  padding: 0.5rem;
+  border-radius: 5px;
+}
+
+.red-social a:hover {
+  background-color: #b33a3a;
+  color: #fff;
+}
+
+.reclamaciones-link {
+  display: block;
+  margin-top: 1rem;
+  color: #b33a3a;
+  text-decoration: none;
+}
+
+.reclamaciones-link:hover {
+  text-decoration: underline;
+}
+
+footer small {
+  display: block;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  #menu-open-button {
+    display: block;
+  }
+
+  #menu-close-button {
+    display: none;
+  }
+
+  .nav-menu-productos {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .nav-menu-productos.show {
+    display: flex;
+  }
+
+  .menu-vertical {
+    position: static;
+    box-shadow: none;
+    border: none;
+    padding: 0;
+  }
+
+  footer .estilo {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  #catalogo img {
+    width: 100%;
+    max-width: 200px;
+  }
+}
