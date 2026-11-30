@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dolce Vita</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="css/misEstilos.css">
+</head>
+<body>
+   <!-- header / Navbar -->
+<header>
+    <h1>Dolce Vita</h1>
+        <nav class="navbar section content">
+            <img src="/img/dolce-vita.jpg" alt="logo" class="logo-image" />
+            <a href="#" class="nav-logo">
+                <h2 class="logo-text"></h2>
+            </a>
+            <!-- Botones de menú -->
+            <button id="menu-open-button" class="fas fa-bars"></button>
+            <button id="menu-close-button" class="fas fa-times"></button>
+            <!-- Menú principal -->
+            <ul class="nav-menu-productos" id="nav-menu">
+                <li class="nav-item">
+                    <a href="../home.html" class="nav-link">Inicio</a>
+                </li>
+                <li class="nav-item-productos">
+                    <a href="#" class="nav-link" id="productos-link">Productos</a>
+                <ul class="menu-vertical" id="productos-menu1">
+                    <li><a href="/pages/Tortas y Postres.html">Tortas Y postres</a></li>
+                    <li><a href="/pages/Horneados.html">Horneados</a></li>
+                    <li><a href="/pages/CheeseCake & Pies.html">CheeseCake & Pies</a></li>
+                    <li><a href="/pages/Implementos.html">Implementos</a></li>
+                </ul>
+                </li>
+                <li class="nav-item-pedidos">
+                    <a href="#" class="nav-link" id="pedidos-link">Pedidos personalizados</a>
+                <ul class="menu-vertical" id="pedidos-menu2">
+                    <li><a href="/pages/Bodas.html">Bodas</a></li>
+                    <li><a href="/pages/Quinceaños.html">Quinceaños</a></li>
+                    <li><a href="/pages/Babyshawers.html">Babyshawers</a></li>
+                    <li><a href="/pages/Cumpleaños.html">Cumpleaños</a></li>
+                    <li><a href="/pages/Graduación.html">Graduación</a></li>
+                </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="/pages/Promociones.html" class="nav-link">Promociones</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/pages/Contacto.html" class="nav-link">Contacto</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/pages/Sobre Nosotros.html" class="nav-link">Sobre Nosotros</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/pages/Formulario.html" class="nav-link">Formulario</a>
+                </li>
+            </ul>
+        <!-- Carrito -->
+        <a href="/pages/carrito.html" class="cart-button">
+            <i class="fas fa-shopping-cart"></i>
+        </a>
+        </nav>
+</header>
+<!-- Script para menú hamburguesa -->
+<script src="/JS/script.js"></script>
+    <main>
+        <!-- Hero section -->
+        <section class="hero-section">
+            <div class="section-content">
+                <div class="hero-details">
+                    <h2 class="title">La mejor pastelería</h2>
+                    <h3 class="subtitle">Lo mejor que puedas comer, único y perfecto.</h3>
+                    <p class="description">Bienvenido a una experiencia sin igual e inimaginable.</p>
+                </div>
+                <div class="hero-image-wrapper">
+                    <img src="/img/image-pastel.png" alt="hero" class="hero-image">
+                </div>
+            </div>
+        </section>       
+        <!-- Inicio section -->
+         <section class="inicio-section">
+            <div class="section-content">
+                <div class="inicio-image-wrapper"></div>
+            </div>
+         </section>
+    </main>
+<!-- Footer -->
+<footer class="información">
+    <div class="estilo">
+        <!-- Redes sociales -->
+        <div class="box">
+            <h2>Síguenos en nuestras redes sociales</h2>
+            <div class="red-social">
+                 <a href="#" class="fab fa-facebook" aria-label="Facebook"></a>
+                <a href="#" class="fab fa-twitter" aria-label="Twitter"></a>
+                <a href="#" class="fab fa-instagram" aria-label="Instagram"></a>
+                <a href="mailto:tuemail@dominio.com" class="fas fa-envelope" aria-label="Correo electrónico"></a>
+            </div>
+        </div>
+            <!-- Libro de Reclamaciones -->
+            <div class="box">
+            <a href="/pages/Libro de reclamaciones.html" class="reclamaciones-link" target="_blank" rel="noopener">
+                <i class="fas fa-book-open"></i> Libro de Reclamaciones
+            </a>
+            </div>
+        <!-- Derechos reservados -->
+        <div class="box">
+            <small>&copy; 2025 <strong>Dolce Vita</strong> - Todos los derechos reservados</small>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

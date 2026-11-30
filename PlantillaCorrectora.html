@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Carrito de Compras</title>
+</head>
+<body>
+  <h1>Catálogo de Pasteles</h1>
+  <div id="catalogo">
+    <!-- Aquí se insertarán los productos dinámicamente -->
+  </div>
+  <hr>
+  <h2>Carrito</h2>
+  <div id="carrito-compras"></div>
+  <p id="total-compra"></p>
+  <!-- Botón para mostrar el total manualmente -->
+  <button id="calcularTotal">Calcular Total</button>
+  <p id="resultado"></p>
+<script>
+  // Espera a que todo el contenido del DOM esté cargado
+  document.addEventListener('DOMContentLoaded', () => {
+    // Lista de productos disponibles en el catálogo
+    const productos = [
+      //  Tortas y Postres
+      { nombre: "Tiramisú", precio: 60.00 },
+      { nombre: "Torta de zanahoria", precio: 70.00 },
+      { nombre: "Torta de tres leches", precio: 60.00 },
+      { nombre: "Torta de chocolate", precio: 70.00 },
+      { nombre: "Torta Red Velvet", precio: 75.00 },
+      { nombre: "Torta selva negra", precio: 65.00 },
+      { nombre: "Torta de maracuyá", precio: 75.00 },
+      { nombre: "Crema volteada", precio: 55.00 },
+      { nombre: "Torta de fresa", precio: 65.00 },
+      { nombre: "Torta de vainilla", precio: 50.00 },
+      //Horneados 
+      { nombre: "Queque de naranja", precio: 30.00 },
+      { nombre: "Cupcakes", precio: 24.00 },
+      { nombre: "Queque marmoleado", precio: 20.00 },
+      { nombre: "Queque de plátano", precio: 22.00 },
+      { nombre: "Queque de chocolate", precio: 23.00 },
+      //Cheesecake & Pies
+      { nombre: "Pie de manzana", precio: 35.00 },
+      { nombre: "Pie de limón", precio: 33.00 },
+      { nombre: "Cheesecake de oreo", precio: 40.00 },
+      { nombre: "Cheesecake de fresa", precio: 40.00 },
+      { nombre: "Cheesecake de mango", precio: 40.00 },
+      // Implementos
+      { nombre: "Molde de silicona para queque", precio: 18.00 },
+      { nombre: "Espátula de madera-silicona", precio: 12.50 },
+      { nombre: "Batidora de silicona-plástico", precio: 11.50 },
+      { nombre: "Batidora Mezclador de Acero", precio: 16.00 },
+      { nombre: "Jarro de vidrio, medida de 500ml", precio: 19.00 },
+      { nombre: "Batidora de mano", precio: 109.00 },
+      { nombre: "Molde para Cupcakes", precio: 22.00 },
+      { nombre: "Bascula de cocina ", precio: 50.00 },
+      //Bodas 
+      { nombre: "Pastel de boda vintage", precio: 499.00 },
+      { nombre: "Pastel de boda con aros de matrimonio", precio: 799.00 },
+      { nombre: "Pastel de rosas naturales de 5 pisos", precio: 999.00 },
+      { nombre: "Pastel de boda travel", precio: 799.00 },
+      { nombre: "Pastel de boda Rústica con flores naturales", precio: 1100.00 },
+      { nombre: "Pastel Mickey, ¿Te casas conmigo?", precio: 899.00 },
+      { nombre: "Naked cake pedida de mano", precio: 699.00 },
+      { nombre: "Torta nude", precio: 499.00},
+      { nombre: "Pastel de boda con flores naturales de color rosa", precio: 999.00 },
+      // Quinceaños
+      { nombre: "Torta paper y flores comestibles", precio: 499.00 },
+      { nombre: "torta color lila", precio: 599.00 },
+      { nombre: "Torta con temática de cenicienta", precio: 799.00 },
+      { nombre: "Pastel drip rosa y Kuromi", precio: 599.00 },
+      { nombre: "torta red velvet", precio: 75.00 },
+      { nombre: "Nacked Cake mis 15 años", precio: 999.00 },
+      { nombre: "Torta de maracuya", precio: 75.00 },
+      { nombre: "Pastel Butterflies Gold Cream", precio: 699.00 },
+      { nombre: "Pastel paper y margaritas", precio: 799.00 },
+      { nombre: "Pastel Vintage 15 con rosas comestibles", precio: 899.00 },
+      { nombre: "Pastel disco color lila mis 15", precio: 599.00 },
+      // Babyshowers
+      { nombre: "Torta dulce espera", precio: 550.00 },
+      { nombre: "Torta color lila", precio: 499.00 },
+      { nombre: "torta con temática de cenicienta", precio: 799.00 },
+      { nombre: "Pastel drip rosa y Kuromi", precio: 599.00 },
+      // Cumpleaños
+      { nombre: "Torta de cumpleaños clásica", precio: 350.00 },
+      { nombre: "Torta bienvenido pequeño tesoro", precio: 800.00 },
+      { nombre: "Torta nubé de algodón", precio: 2000.00 },
+      { nombre: "Torta el mundo con el nombre del bebé", precio: 1000.00 },
+      { nombre: "Pastel arrulló de azúcar", precio: 1000.00 },
+      //Graduación
+      { nombre: "Torta el primer gran logro", precio: 1500.00 },
+      { nombre: "Torta el primer gran logro 2", precio: 1500.00 },
+      { nombre: "Pastel capitulo terminado nuevo comienzo", precio: 800.00 },
+      { nombre: "Pastel grados de dulzura", precio: 1000.00 },
+      //Promociones
+      { nombre: "¡Torta de zanahoria + tiramisú a solo S/100 soles!", precio: 100.00 },
+      { nombre: "¡Torta de tres leches + Queque marmoleado a solo S/60 soles!", precio: 60.00 },
+      { nombre: "¡Batidora de mano + Molde para Cupcakes a solo S/100 soles", precio: 100.00 },
+    ];
+    const contenedor = document.getElementById('catalogo'); // Contenedor donde se mostrarán los productos
+    // Recorremos los productos para mostrarlos en el catálogo
+    productos.forEach(producto => {
+      const div = document.createElement('div');
+      div.classList.add('producto'); // Le damos una clase al div para estilos (si se desea)
+      // Estructura del producto (nombre, precio y botón de agregar)
+      div.innerHTML = `
+        <figcaption><strong>${producto.nombre}</strong></figcaption>
+        <p>Precio: S/${producto.precio.toFixed(2)}</p>
+        <button>Agregar</button>
+      `;
+      // Evento al hacer clic en "Agregar"
+      div.querySelector('button').addEventListener('click', () => {
+        // Obtener carrito actual del localStorage (si no existe, crear uno vacío)
+        let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+        const existente = carrito.find(p => p.nombre === producto.nombre);
+
+        // Si el producto ya está en el carrito, aumentar la cantidad
+        if (existente) {
+          existente.cantidad += 1;
+        } else {
+          // Si es nuevo, lo agregamos al carrito
+          carrito.push({ nombre: producto.nombre, precio: producto.precio, cantidad: 1 });
+        }
+        // Guardar el carrito actualizado en localStorage
+        localStorage.setItem('carrito', JSON.stringify(carrito));
+        // Mostrar el carrito actualizado en pantalla
+        mostrarCarrito();
+      });
+      // Añadimos el producto al catálogo
+      contenedor.appendChild(div);
+    });
+    // Mostrar el carrito al cargar la página
+    mostrarCarrito();
+  });
+</script>
+<script>
+  // Muestra el contenido del carrito en pantalla
+  function mostrarCarrito() {
+    const zonaCarrito = document.getElementById('carrito-compras');
+    let carritoTexto = localStorage.getItem('carrito');
+    zonaCarrito.replaceChildren(); // Limpiar contenido anterior del carrito
+    // Si no hay productos en el localStorage
+    if (!carritoTexto) {
+      zonaCarrito.textContent = 'Aún no hay productos en el carrito.';
+      return;
+    }
+    let carrito = JSON.parse(carritoTexto);
+    // Si el carrito está vacío
+    if (carrito.length === 0) {
+      zonaCarrito.textContent = 'El carrito está vacío.';
+      return;
+    }
+    const lista = document.createElement('ul');
+    // Mostrar cada producto en una lista
+    carrito.forEach((item, index) => {
+      const li = document.createElement('li');
+      li.innerHTML = `
+        ${item.nombre} - S/${item.precio.toFixed(2)} - Cantidad: ${item.cantidad}
+        <button onclick="eliminarUnidad(${index})">❌</button>
+      `;
+      lista.appendChild(li);
+    });
+    zonaCarrito.appendChild(lista);
+    // Mostrar total y cantidad
+    calcularTotal();
+  }
+  // Elimina una unidad del producto seleccionado del carrito
+  function eliminarUnidad(index) {
+    let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+    // Si hay más de una unidad, solo se reduce la cantidad
+    if (carrito[index].cantidad > 1) {
+      carrito[index].cantidad -= 1;
+    } else {
+      // Si solo hay una unidad, se elimina del arreglo
+      carrito.splice(index, 1);
+    }
+    // Guardamos el carrito actualizado y lo volvemos a mostrar
+    localStorage.setItem('carrito', JSON.stringify(carrito));
+    mostrarCarrito();
+  }
+  // Calcula el total de productos y el precio total
+  function calcularTotal() {
+    const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+    let total = 0;
+    let cantidadTotal = 0;
+    carrito.forEach(item => {
+      total += item.precio * item.cantidad; // Suma del total
+      cantidadTotal += item.cantidad;       // Suma de cantidades
+    });
+    // Mostrar el total numérico en un elemento
+    document.getElementById('total-compra').textContent = `Total: S/${total.toFixed(2)}`;
+    // Mostrar resumen del total en otro elemento
+    document.getElementById('resultado').innerHTML =
+      `<strong>Total de productos:</strong> ${cantidadTotal}<br>
+       <strong>Precio total a pagar:</strong> S/${total.toFixed(2)}`;
+  }
+  // Cuando el usuario presione el botón "Calcular total", se ejecuta la función
+  document.getElementById('calcularTotal').addEventListener('click', calcularTotal);
+</script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dolce Vita</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/misEstilos3.css">
+</head>
+<body>
+ <!-- header / Navbar -->
+<header>
+    <h1>Dolce Vita</h1>
+        <nav class="navbar section content">
+            <img src="/img/dolce-vita.jpg" alt="logo" class="logo-image" />
+            <a href="#" class="nav-logo">
+                <h2 class="logo-text"></h2>
+            </a>
+            <!-- Botones de menú -->
+            <button id="menu-open-button" class="fas fa-bars"></button>
+            <button id="menu-close-button" class="fas fa-times"></button>
+            <!-- Menú principal -->
+            <ul class="nav-menu-productos" id="nav-menu">
+                <li class="nav-item">
+                    <a href="../home.html" class="nav-link">Inicio</a>
+                </li>
+                <li class="nav-item-productos">
+                    <a href="#" class="nav-link" id="productos-link">Productos</a>
+                <ul class="menu-vertical" id="productos-menu1">
+                    <li><a href="/pages/Tortas y Postres.html">Tortas Y postres</a></li>
+                    <li><a href="/pages/Horneados.html">Horneados</a></li>
+                    <li><a href="/pages/CheeseCake & Pies.html">CheeseCake & Pies</a></li>
+                    <li><a href="/pages/Implementos.html">Implementos</a></li>
+                </ul>
+                </li>
+                <li class="nav-item-pedidos">
+                    <a href="#" class="nav-link" id="pedidos-link">Pedidos personalizados</a>
+                <ul class="menu-vertical" id="pedidos-menu2">
+                    <li><a href="/pages/Bodas.html">Bodas</a></li>
+                    <li><a href="/pages/Quinceaños.html">Quinceaños</a></li>
+                    <li><a href="/pages/Babyshawers.html">Babyshawers</a></li>
+                    <li><a href="/pages/Cumpleaños.html">Cumpleaños</a></li>
+                    <li><a href="/pages/Graduación.html">Graduación</a></li>
+                </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="/pages/Promociones.html" class="nav-link">Promociones</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/pages/Contacto.html" class="nav-link">Contacto</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/pages/Sobre Nosotros.html" class="nav-link">Sobre Nosotros</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/pages/Formulario.html" class="nav-link">Formulario</a>
+                </li>
+            </ul>
+        <!-- Carrito -->
+        <a href="/pages/carrito.html" class="cart-button">
+            <i class="fas fa-shopping-cart"></i>
+        </a>
+        </nav>
+</header>
+<!-- Script para menú hamburguesa -->
+<script src="/JS/script.js"></script>
+<h1>Horneados</h1>
+    <div id="catalogo"><!--Contenedor-->
+        <!--Cada elemento div incluirá una imagen del producto, su nombre, su precio y un botón AGregar-->
+        <div>
+            <figure>
+                <img src="/img/queque-de-naranja.jpg" alt="figura1" style="width:100%">
+                <figcaption>Queque de naranja</figcaption>
+            </figure>
+            <p>Precio: S/30.00</p>
+            <!--Tag para que el usuario ingrese cantidad-->
+            <button onclick="agregar('Queque de naranja',30.00)">Agregar</button>
+        </div>
+        <div>
+            <figure>
+                <img src="/img/cupcakes.jpg" alt="figura2" style="width:100%">
+                <figcaption>Cupcakes</figcaption>
+            </figure>
+            <p>Precio: S/24.00</p>
+            <!--Tag para que el usuario ingrese cantidad-->
+            <button onclick="agregar('Cupcakes',24.00)">Agregar</button>
+        </div>
+        <div><figure>
+                <img src="/img/queque-marmoleado.jpg" alt="figura3" style="width:100%">
+                <figcaption>Queque marmoleado</figcaption>
+            </figure>
+            <p>Precio: S/20.00</p>
+            <!--Tag para que el usuario ingrese cantidad-->
+            <button onclick="agregar('Queque marmoleado',20.00)">Agregar</button>
+        </div>
+        <div><figure>
+                <img src="/img/queque-de-plátano.jpg" alt="figura4" style="width:100%">
+                <figcaption>Queque de plátano</figcaption>
+            </figure>
+            <p>Precio: S/22.00</p>
+            <!--Tag para que el usuario ingrese cantidad-->
+            <button onclick="agregar('Queque de plátano',22.00)">Agregar</button>
+        </div> 
+         <div><figure>
+                <img src="/img/queque-de-chocolate.jpg" alt="figura5" style="width:100%">
+                <figcaption>Queque de chocolate</figcaption>
+            </figure>
+            <p>Precio: S/22.00</p>
+            <!--Tag para que el usuario ingrese cantidad-->
+            <button onclick="agregar('Queque de chocolate',23.00)">Agregar</button>
+        </div>
+ 
+<!--Funciones en Java SCript-->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const botones = document.querySelectorAll('#catalogo button');
+    botones.forEach(boton => {
+      boton.addEventListener('click', () => {
+        const contenedorProducto = boton.closest('div');
+        const figura = contenedorProducto.querySelector('figcaption');
+        const precioTexto = contenedorProducto.querySelector('p')?.textContent || "";
+        const nombre = figura?.textContent.trim() || "Producto desconocido";
+        const partes = precioTexto.split('S/');
+        const numero = partes[1] ? partes[1].trim() : '0';
+        const precio = parseFloat(numero);
+        // Obtener carrito del localStorage (vacío si no existe)
+        let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+        // Buscar si el producto ya existe en el carrito
+        const productoExistente = carrito.find(item => item.nombre === nombre);
+        if (productoExistente) {
+          productoExistente.cantidad += 1;
+        } else {
+          carrito.push({ nombre, precio, cantidad: 1 });
+        }
+        // Guardar en localStorage
+        localStorage.setItem('carrito', JSON.stringify(carrito));
+        // Confirmación en consola
+        console.log(`Producto añadido: ${nombre} - S/${precio}`);
+        });
+    });
+});
+</script>
+<!-- Footer -->
+<footer class="información">
+    <div class="estilo">
+        <!-- Redes sociales -->
+        <div class="box">
+            <h2>Síguenos en nuestras redes sociales</h2>
+            <div class="red-social">
+                <a href="#" class="fab fa-facebook" aria-label="Facebook"></a>
+                <a href="#" class="fab fa-twitter" aria-label="Twitter"></a>
+                <a href="#" class="fab fa-instagram" aria-label="Instagram"></a>
+                <a href="mailto:tuemail@dominio.com" class="fas fa-envelope" aria-label="Correo electrónico"></a>
+            </div>
+        </div>
+            <!-- Libro de Reclamaciones -->
+            <div class="box">
+            <a href="/pages/Libro de reclamaciones.html" class="reclamaciones-link" target="_blank" rel="noopener">
+                <i class="fas fa-book-open"></i> Libro de Reclamaciones
+            </a>
+            </div>
+        <!-- Derechos reservados -->
+        <div class="box">
+            <small>&copy; 2025 <strong>Dolce Vita</strong> - Todos los derechos reservados</small>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

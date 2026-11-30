@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dolce Vita</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/Carrito.css">
+<body onload="mostrarCarrito()">
+  <!-- Header / Navbar -->
+<header>
+    <h1>Dolce Vita</h1>
+        <nav class="navbar section content">
+            <img src="/img/dolce-vita.jpg" alt="logo" class="logo-image">
+            <a href="#" class="nav-logo">
+                <h2 class="logo-text"></h2>
+             </a>
+            <ul class="nav-menu-productos" id="nav-menu-productos">
+                 <li class="nav-item">
+            <a href="../home.html" class="nav-link">Inicio</a>
+            </li>
+                <li class="nav-item-productos">
+                    <a href="#" class="nav-link" id="productos-link">Productos</a>
+                    <ul class="menu-vertical" id="productos-menu1">
+                        <li><a href="/pages/Tortas y Postres.html">Tortas Y postres</a></li>
+                        <li><a href="/pages/Horneados.html">Horneados</a></li>
+                        <li><a href="/pages/CheeseCake & Pies.html">CheeseCake & Pies</a></li>
+                        <li><a href="/pages/Implementos.html">Implementos</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item-pedidos">
+                    <a href="#" class="nav-link" id="pedidos-link">Pedidos personalizados</a>
+                    <ul class="menu-vertical" id="pedidos-menu2">
+                        <li><a href="/pages/Bodas.html">Bodas</a></li>
+                        <li><a href="/pages/Quinceaños.html">Quinceaños</a></li>
+                        <li><a href="/pages/Babyshawers.html">Babyshawers</a></li>
+                        <li><a href="/pages/Cumpleaños.html">Cumpleaños</a></li>
+                        <li><a href="/pages/Graduación.html">Graduación</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="/pages/Promociones.html" class="nav-link">Promociones</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/pages/Contacto.html" class="nav-link">Contacto</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/pages/Sobre Nosotros.html" class="nav-link">Sobre Nosotros</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/pages/Formulario.html" class="nav-link">Formulario</a>
+                </li>
+                <li>
+                    <button id="menu-close-button1" class="fas fa-times"></button>
+                    <button id="menu-close-button2" class="fas fa-times"></button>
+                </li>
+            </ul>
+        <a href="/pages/carrito.html" class="cart-button">
+        <i class="fas fa-shopping-cart"></i>
+        </a>
+            <button id="menu-open-button" class="fas fa-bars"></button>
+        </nav>
+</header>
+  <!-- Contenedor del carrito -->
+<div id="carrito-compras"></div>
+<button onclick="calcularTotal()">Calcular Total</button>
+<p id="total-compra"></p>
+
+<script>
+// Función que muestra el carrito en pantalla
+function mostrarCarrito() {
+  const zonaCarrito = document.getElementById('carrito-compras');
+  let carritoTexto = localStorage.getItem('carrito');
+  zonaCarrito.replaceChildren(); // Limpiar zona
+  if (!carritoTexto) {
+    zonaCarrito.textContent = 'Aún no hay productos en el carrito.';
+    return;
+  }
+  let carrito = JSON.parse(carritoTexto);
+  if (carrito.length === 0) {
+    zonaCarrito.textContent = 'El carrito está vacío.';
+    return;
+  }
+  const lista = document.createElement('ul');
+  // Mostrar productos
+  carrito.forEach((item, index) => {
+    const producto = document.createElement('li');
+    producto.innerHTML = `
+      ${item.nombre} - S/${item.precio.toFixed(2)} - Cantidad: ${item.cantidad}
+      <button onclick="eliminarUnidad(${index})">❌</button>
+    `;
+    lista.appendChild(producto);
+  });
+  zonaCarrito.appendChild(lista);
+  // Ya no se llama a calcularTotal aquí
+}
+// Función para eliminar una unidad del producto
+function eliminarUnidad(index) {
+  let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+  if (carrito[index].cantidad > 1) {
+    carrito[index].cantidad -= 1;
+  } else {
+    carrito.splice(index, 1);
+  }
+  localStorage.setItem('carrito', JSON.stringify(carrito));
+  mostrarCarrito();
+}
+// Función para calcular el total del carrito
+function calcularTotal() {
+  const totalElemento = document.getElementById('total-compra');
+  const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+  let total = 0;
+  carrito.forEach(item => {
+    total += item.precio * item.cantidad;
+  });
+  totalElemento.textContent = `Total: S/${total.toFixed(2)}`;
+}
+// Mostrar el carrito automáticamente al cargar la página
+document.addEventListener('DOMContentLoaded', mostrarCarrito);
+</script>
+<!-- Footer -->
+<footer class="información">
+  <div class="estilo">
+    <!-- Redes sociales -->
+    <div class="box">
+      <h2>Síguenos en nuestras redes sociales</h2>
+        <div class="red-social">
+          <a href="#" class="fab fa-facebook" aria-label="Facebook"></a>
+          <a href="#" class="fab fa-twitter" aria-label="Twitter"></a>
+          <a href="#" class="fab fa-instagram" aria-label="Instagram"></a>
+          <a href="mailto:tuemail@dominio.com" class="fas fa-envelope" aria-label="Correo electrónico"></a>
+        </div>
+      </div>
+      <!-- Libro de Reclamaciones -->
+      <div class="box">
+        <a href="/pages/Libro de reclamaciones.html" class="reclamaciones-link" target="_blank" rel="noopener">
+          <i class="fas fa-book-open"></i> Libro de Reclamaciones
+        </a>
+    </div>
+    <!-- Derechos reservados -->
+    <div class="box">
+      <small>&copy; 2025 <strong>Dolce Vita</strong> - Todos los derechos reservados</small>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

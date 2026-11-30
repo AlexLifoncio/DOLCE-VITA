@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Libro de Reclamaciones - Pastelería Dulces Momentos</title>
+  <link rel="stylesheet" href="/css/Libro de reclamaciones.css">
+</head>
+<body>
+    <div id="contenedor-principal">
+        <h1>Libro de Reclamaciones</h1>
+        <div class="introduccion">
+            <p>En <strong>Pastelería Dolce Vita</strong>, nuestro compromiso es ofrecer productos de la más alta calidad y brindar una atención cordial y eficiente.
+               Sin embargo, entendemos que pueden presentarse inconvenientes,problemas y malentendidos por ello es importante para nosotros conocer tu experiencia.
+            </p>
+            <p> Este Libro de Reclamaciones está a tu disposición para que puedas Informar cualquier <strong>reclamo</strong> o <strong>queja</strong> relacionada con nuestros productos o servicios.
+                Tu opinión nos ayuda a mejorar continuamente.
+            </p>
+        </div>
+    <div class="opciones-reclamo">
+        <p><strong>¿Qué puedes registrar aquí?</strong></p>
+        <ul>
+            <li>Problemas con un producto (por ejemplo: tortas, postres, etc.)</li>
+            <li>Errores en pedidos, entregas o tiempos de atención</li>
+            <li>Atención inadecuada del personal</li>
+            <li>Cobros incorrectos o problemas con boletas</li>
+        </ul>
+    </div>
+    <div class="plazo-respuesta">
+        <p>Ten en cuenta que tu reclamo será atendido en un plazo no mayor a 30 días calendario, según la normativa vigente.
+           Al presentar un reclamo, es recomendable que tengas a la mano el número de pedido o comprobante de pago si lo tuvieras.
+        </p>
+    </div>
+    <div class="agradecimiento">
+        <p>Agradecemos tu confianza y tu tiempo para hacernos llegar tus comentarios.
+           Trabajamos cada día para que cada momento en nuestra pastelería sea dulce y especial.
+        </p>
+    </div>
+    <div class="datos-empresa">
+        <p><strong>Razón social:</strong> Pastelería Dolce Vita</p>
+        <p><strong>RUC:</strong> 12345678900</p>
+        <p><strong>Dirección:</strong> Av. Delicias 123, Lima, Perú</p>
+    </div>
+    <div class="comentario-usuario">
+        <p><strong>Escribe tu comentario o reclamo:</strong></p>
+    <textarea placeholder="Escribe aquí tu reclamo o sugerencia..." rows="6" cols="70"></textarea>
+        <button type="button" class="boton-enviar">Enviar comentario</button>
+    </div>
+    <div class="volver-inicio">
+        <p><a href="../Home.html">Volver al inicio</a></p>
+    </div>
+<script>
+    // Espera a que el documento esté completamente cargado
+    document.addEventListener('DOMContentLoaded', () => {
+        // Selecciona el botón por su clase
+        const boton = document.querySelector('.boton-enviar');
+        // Agrega evento al hacer clic
+        boton.addEventListener('click', () => {
+        alert('Mensaje enviado');
+        });
+     });
+</script>
+</body>
+</html>
