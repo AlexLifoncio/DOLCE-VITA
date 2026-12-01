@@ -16,6 +16,9 @@ body {
   font-family: 'Segoe UI', sans-serif;
   margin: 0;
   padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 /* HEADER */
@@ -160,7 +163,7 @@ footer.información {
   background-color: var(--color-lavanda);
   padding: 2rem 1rem;
   text-align: center;
-  margin-top: 4rem;
+  margin-top: auto;
 }
 
 footer .estilo {
