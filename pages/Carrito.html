@@ -19,7 +19,7 @@
              </a>
             <ul class="nav-menu-productos" id="nav-menu-productos">
                  <li class="nav-item">
-            <a href="../home.html" class="nav-link">Inicio</a>
+            <a href="/Home.html" class="nav-link">Inicio</a>
             </li>
                 <li class="nav-item-productos">
                     <a href="#" class="nav-link" id="productos-link">Productos</a>
@@ -52,15 +52,11 @@
                 <li class="nav-item">
                     <a href="/pages/Formulario.html" class="nav-link">Formulario</a>
                 </li>
-                <li>
-                    <button id="menu-close-button1" class="fas fa-times"></button>
-                    <button id="menu-close-button2" class="fas fa-times"></button>
-                </li>
             </ul>
-        <a href="/pages/carrito.html" class="cart-button">
-        <i class="fas fa-shopping-cart"></i>
-        </a>
-            <button id="menu-open-button" class="fas fa-bars"></button>
+            <button id="menu-open-button" class="fas fa-bars" aria-label="Abrir menú" aria-controls="nav-menu-productos" aria-expanded="false"></button>
+            <a href="/pages/Carrito.html" class="cart-button" aria-label="Ver carrito">
+                <i class="fas fa-shopping-cart"></i>
+            </a>
         </nav>
 </header>
   <!-- Contenedor del carrito -->
@@ -119,6 +115,42 @@ function calcularTotal() {
 }
 // Mostrar el carrito automáticamente al cargar la página
 document.addEventListener('DOMContentLoaded', mostrarCarrito);
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var abrir = document.getElementById('menu-open-button');
+  var menu = document.getElementById('nav-menu-productos');
+  var productos = document.getElementById('productos-link');
+  var pedidos = document.getElementById('pedidos-link');
+  var productosMenu = document.getElementById('productos-menu1');
+  var pedidosMenu = document.getElementById('pedidos-menu2');
+
+  abrir.addEventListener('click', function () {
+    var abierto = menu.classList.toggle('show');
+    abrir.classList.toggle('fa-bars', !abierto);
+    abrir.classList.toggle('fa-times', abierto);
+    abrir.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+  });
+
+  productos.addEventListener('click', function (e) {
+    e.preventDefault();
+    productosMenu.classList.toggle('show');
+    pedidosMenu.classList.remove('show');
+  });
+
+  pedidos.addEventListener('click', function (e) {
+    e.preventDefault();
+    pedidosMenu.classList.toggle('show');
+    productosMenu.classList.remove('show');
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!menu.contains(e.target) && !abrir.contains(e.target)) {
+      productosMenu.classList.remove('show');
+      pedidosMenu.classList.remove('show');
+    }
+  });
+});
 </script>
 <!-- Footer -->
 <footer class="información">
