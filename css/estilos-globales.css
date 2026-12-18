@@ -104,11 +104,16 @@ header > h1 {
 }
 
 .logo-image {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  object-fit: cover;
-  box-shadow: 0 0 0 3px var(--color-white), 0 0 0 4px var(--color-border);
+  width: auto;
+  height: 112px;
+  padding: 0.5rem;
+  border: 4px solid var(--color-border);
+  border-radius: 26px;
+  object-fit: contain;
+  background-color: var(--color-white);
+  box-shadow: 0 10px 24px rgba(179, 58, 58, 0.18);
+  margin-left: -0.75rem;
+  flex-shrink: 0;
 }
 
 .nav-logo,
@@ -719,9 +724,12 @@ footer small strong {
   }
 
   .logo-image {
-    width: 48px;
-    height: 48px;
+    width: auto;
+    height: 88px;
     margin-right: auto;
+    margin-left: -0.4rem;
+    border-width: 3px;
+    border-radius: 20px;
   }
 
   #menu-open-button {
